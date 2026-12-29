@@ -16,55 +16,73 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #0b0f19;
-      --bg-surface: #111827;
-      --bg-elevated: #182235;
-      --bg-editor: #0d1321;
-      --bg-gutter: #0a101c;
-      --bg-terminal: #090d16;
-      --bg-hover: rgba(255, 255, 255, 0.06);
-      --bg-active-line: rgba(56, 189, 248, 0.07);
-      --bg-error-line: rgba(244, 63, 94, 0.16);
-      --bg-warn-line: rgba(245, 158, 11, 0.12);
-      --border: rgba(255, 255, 255, 0.10);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text-main: #e5ecf6;
-      --text-muted: #8b9bb4;
-      --text-dim: #5d6d87;
+      /* Apple Liquid Glass — Obsidian Sapphire Palette (KRM C++ Original Signature UI) */
+      --bg-app: #070b14;
+      --bg-surface: rgba(18, 25, 42, 0.48);
+      --bg-elevated: rgba(20, 29, 49, 0.62);
+      --bg-panel: rgba(13, 19, 34, 0.56);
+      --bg-editor: rgba(9, 14, 26, 0.62);
+      --bg-gutter: rgba(10, 15, 28, 0.38);
+      --bg-terminal: rgba(9, 14, 26, 0.62);
+      --bg-hover: rgba(255, 255, 255, 0.10);
+      --bg-active-line: rgba(125, 211, 252, 0.08);
+      --bg-error-line: rgba(244, 63, 94, 0.22);
+      --bg-warn-line: rgba(245, 158, 11, 0.15);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.26);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), 0 2px 10px rgba(0, 0, 0, 0.24);
+      --text-main: #e6edf7;
+      --text-muted: rgba(186, 204, 232, 0.72);
+      --text-dim: rgba(186, 204, 232, 0.48);
       --accent: #38bdf8;
       --accent-strong: #0284c7;
       --success: #10b981;
       --danger: #f43f5e;
       --warning: #f59e0b;
-      --caret: #38bdf8;
-      --editor-font-size: 14px;
+      --caret: #7dd3fc;
+      --status-bg: rgba(14, 116, 214, 0.44);
+      --status-err-bg: rgba(225, 29, 72, 0.54);
+      --editor-font-size: 13.5px;
       --editor-line-height: 22px;
 
-      /* VS Code Dark+ Syntax Tokens */
-      --tok-comment: #6a9955;
-      --tok-preproc: #c586c0;
-      --tok-string: #ce9178;
-      --tok-keyword: #c586c0;
-      --tok-type: #569cd6;
+      /* Liquid Wallpaper Orbs (VS Code Dark+) */
+      --orb-1: rgba(56, 189, 248, 0.52);
+      --orb-2: rgba(99, 102, 241, 0.48);
+      --orb-3: rgba(20, 184, 166, 0.38);
+      --orb-4: rgba(192, 132, 252, 0.34);
+
+      /* High-Contrast Syntax Tokens on Liquid Glass */
+      --tok-comment: #76b360;
+      --tok-preproc: #d396ce;
+      --tok-string: #e2a489;
+      --tok-keyword: #d396ce;
+      --tok-type: #6cb6ff;
       --tok-stl: #4ec9b0;
-      --tok-func: #dcdcaa;
-      --tok-number: #b5cea8;
-      --tok-var: #9cdcfe;
-      --tok-op: #d4d4d4;
-      --tok-bracket: #ffd700;
+      --tok-func: #ececb8;
+      --tok-number: #c2deb5;
+      --tok-var: #a7e2ff;
+      --tok-op: #e2e8f0;
+      --tok-bracket: #ffd866;
     }
 
     body[data-theme="dracula"] {
-      --bg-app: #13111c;
-      --bg-surface: #1b1828;
-      --bg-elevated: #252136;
-      --bg-editor: #161321;
-      --bg-gutter: #12101c;
-      --bg-terminal: #100e19;
-      --bg-active-line: rgba(189, 147, 249, 0.10);
+      --bg-app: #0c0a1a;
+      --bg-surface: rgba(28, 24, 48, 0.50);
+      --bg-elevated: rgba(34, 29, 58, 0.66);
+      --bg-panel: rgba(22, 19, 38, 0.58);
+      --bg-editor: rgba(16, 14, 30, 0.64);
+      --bg-gutter: rgba(17, 15, 32, 0.40);
+      --bg-terminal: rgba(16, 14, 30, 0.64);
+      --bg-active-line: rgba(189, 147, 249, 0.12);
+      --bg-error-line: rgba(255, 85, 85, 0.24);
       --accent: #bd93f9;
       --caret: #ff79c6;
-      --tok-comment: #6272a4;
+      --status-bg: rgba(124, 58, 237, 0.46);
+      --orb-1: rgba(189, 147, 249, 0.50);
+      --orb-2: rgba(255, 121, 198, 0.44);
+      --orb-3: rgba(139, 233, 253, 0.36);
+      --orb-4: rgba(80, 250, 123, 0.24);
+      --tok-comment: #8898c9;
       --tok-preproc: #ff79c6;
       --tok-string: #f1fa8c;
       --tok-keyword: #ff79c6;
@@ -78,16 +96,23 @@
     }
 
     body[data-theme="monokai"] {
-      --bg-app: #141411;
-      --bg-surface: #1e1f1c;
-      --bg-elevated: #292a25;
-      --bg-editor: #181915;
-      --bg-gutter: #141511;
-      --bg-terminal: #11120e;
-      --bg-active-line: rgba(253, 151, 31, 0.08);
+      --bg-app: #100f0b;
+      --bg-surface: rgba(32, 30, 24, 0.52);
+      --bg-elevated: rgba(38, 36, 28, 0.68);
+      --bg-panel: rgba(24, 24, 19, 0.60);
+      --bg-editor: rgba(18, 18, 14, 0.66);
+      --bg-gutter: rgba(19, 19, 15, 0.42);
+      --bg-terminal: rgba(18, 18, 14, 0.66);
+      --bg-active-line: rgba(253, 151, 31, 0.09);
+      --bg-error-line: rgba(249, 38, 114, 0.24);
       --accent: #fd971f;
       --caret: #fd971f;
-      --tok-comment: #75715e;
+      --status-bg: rgba(180, 83, 9, 0.46);
+      --orb-1: rgba(251, 146, 60, 0.44);
+      --orb-2: rgba(244, 63, 94, 0.40);
+      --orb-3: rgba(163, 230, 53, 0.28);
+      --orb-4: rgba(56, 189, 248, 0.30);
+      --tok-comment: #96917c;
       --tok-preproc: #f92672;
       --tok-string: #e6db74;
       --tok-keyword: #f92672;
@@ -101,23 +126,29 @@
     }
 
     body[data-theme="light"] {
-      --bg-app: #f1f5f9;
-      --bg-surface: #ffffff;
-      --bg-elevated: #f8fafc;
-      --bg-editor: #ffffff;
-      --bg-gutter: #f8fafc;
-      --bg-terminal: #0f172a;
-      --bg-hover: rgba(15, 23, 42, 0.06);
-      --bg-active-line: rgba(2, 132, 199, 0.08);
-      --bg-error-line: rgba(225, 29, 72, 0.12);
-      --bg-warn-line: rgba(217, 119, 6, 0.12);
-      --border: rgba(15, 23, 42, 0.12);
-      --border-strong: rgba(15, 23, 42, 0.22);
+      --bg-app: #e2ecf8;
+      --bg-surface: rgba(255, 255, 255, 0.72);
+      --bg-elevated: rgba(255, 255, 255, 0.88);
+      --bg-panel: rgba(255, 255, 255, 0.75);
+      --bg-editor: rgba(255, 255, 255, 0.86);
+      --bg-gutter: rgba(241, 245, 249, 0.80);
+      --bg-terminal: rgba(15, 23, 42, 0.90);
+      --bg-hover: rgba(15, 23, 42, 0.07);
+      --bg-active-line: rgba(2, 132, 199, 0.09);
+      --bg-error-line: rgba(225, 29, 72, 0.14);
+      --bg-warn-line: rgba(217, 119, 6, 0.14);
+      --border: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(15, 23, 42, 0.25);
       --text-main: #0f172a;
       --text-muted: #475569;
       --text-dim: #64748b;
       --accent: #0284c7;
       --caret: #0284c7;
+      --status-bg: rgba(2, 132, 199, 0.82);
+      --orb-1: rgba(56, 189, 248, 0.35);
+      --orb-2: rgba(99, 102, 241, 0.28);
+      --orb-3: rgba(20, 184, 166, 0.25);
+      --orb-4: rgba(192, 132, 252, 0.22);
       --tok-comment: #008000;
       --tok-preproc: #af00db;
       --tok-string: #a31515;
@@ -136,11 +167,80 @@
       margin: 0;
       padding: 0;
       height: 100%;
-      background: var(--bg-app);
+      background-color: var(--bg-app);
       color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
       font-size: 13px;
+      position: relative;
+      isolation: isolate;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== Flowing Liquid Glass Ambient Wallpaper ===== */
+    .liquid-wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(120% 100% at 15% 10%, rgba(15, 23, 42, 0.85) 0%, var(--bg-app) 70%);
+    }
+    .liquid-wallpaper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.06) 0%, transparent 32%, transparent 68%, rgba(255, 255, 255, 0.04) 100%);
+      pointer-events: none;
+    }
+    .liquid-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.78;
+      will-change: transform;
+      mix-blend-mode: screen;
+    }
+    .liquid-orb-1 {
+      width: 52vw; height: 52vw; max-width: 720px; max-height: 720px;
+      top: -18%; left: -10%;
+      background: radial-gradient(circle at 40% 40%, var(--orb-1), transparent 68%);
+      animation: liquidFloatA 22s ease-in-out infinite alternate;
+    }
+    .liquid-orb-2 {
+      width: 48vw; height: 48vw; max-width: 680px; max-height: 680px;
+      top: 12%; right: -12%;
+      background: radial-gradient(circle at 55% 45%, var(--orb-2), transparent 68%);
+      animation: liquidFloatB 26s ease-in-out infinite alternate;
+    }
+    .liquid-orb-3 {
+      width: 44vw; height: 44vw; max-width: 620px; max-height: 620px;
+      bottom: -18%; left: 24%;
+      background: radial-gradient(circle at 50% 50%, var(--orb-3), transparent 68%);
+      animation: liquidFloatC 24s ease-in-out infinite alternate;
+    }
+    .liquid-orb-4 {
+      width: 36vw; height: 36vw; max-width: 500px; max-height: 500px;
+      bottom: -8%; right: 14%;
+      background: radial-gradient(circle at 50% 50%, var(--orb-4), transparent 70%);
+      animation: liquidFloatA 30s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes liquidFloatA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(4vw, 3vh, 0) scale(1.08); }
+      100% { transform: translate3d(-2vw, 5vh, 0) scale(0.96); }
+    }
+    @keyframes liquidFloatB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-5vw, 4vh, 0) scale(1.06); }
+      100% { transform: translate3d(-2vw, -4vh, 0) scale(0.95); }
+    }
+    @keyframes liquidFloatC {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(5vw, -4vh, 0) scale(1.1); }
+      100% { transform: translate3d(-3vw, -2vh, 0) scale(0.97); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .liquid-orb { animation: none; }
     }
 
     button, select, input, textarea {
@@ -155,24 +255,30 @@
 
     .hidden { display: none !important; }
 
-    /* ===== Main App Shell ===== */
+    /* ===== Floating Liquid Glass App Shell ===== */
     .ide-shell {
       display: flex;
       flex-direction: column;
       height: 100vh;
       height: 100dvh;
+      padding: 10px 12px;
+      gap: 10px;
       overflow: hidden;
     }
 
-    /* ===== Top Header Bar ===== */
+    /* ===== Floating Liquid Glass Top Header Bar ===== */
     .ide-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 7px 12px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%), var(--bg-surface);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
       flex-shrink: 0;
       z-index: 25;
     }
@@ -180,29 +286,31 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .brand-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.22));
-      border: 1px solid rgba(56, 189, 248, 0.40);
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(125, 211, 252, 0.34) 0%, rgba(99, 102, 241, 0.28) 55%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 8px 20px rgba(56, 189, 248, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 11px;
-      color: var(--accent);
+      font-size: 12px;
+      color: #bae6fd;
+      letter-spacing: -0.02em;
       flex-shrink: 0;
     }
 
     .brand-title {
       font-weight: 700;
-      font-size: 13.5px;
-      letter-spacing: -0.01em;
+      font-size: 14px;
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 7px;
@@ -211,23 +319,42 @@
       overflow: hidden;
     }
 
-    .compiler-pill {
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 7px;
+    .liquid-tag-pill {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.30);
+      background: rgba(255, 255, 255, 0.10);
+      color: #bae6fd;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 240px;
+    }
+
+    .compiler-pill {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
     }
 
     .compiler-pill.offline {
-      background: rgba(244, 63, 94, 0.15);
+      background: rgba(244, 63, 94, 0.18);
       color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.35);
+      border-color: rgba(251, 113, 133, 0.38);
     }
 
     .topbar-controls {
@@ -240,13 +367,16 @@
     }
     .topbar-controls::-webkit-scrollbar { display: none; }
 
-    /* ===== Controls & Buttons ===== */
+    /* ===== Liquid Glass Pill Controls & Buttons ===== */
     .ui-btn, .ui-select {
       height: 31px;
-      padding: 0 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      padding: 0 12px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.19);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.22);
       color: var(--text-main);
       font-size: 12px;
       font-weight: 500;
@@ -255,63 +385,70 @@
       gap: 5px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .ui-btn:hover, .ui-select:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-hover);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%);
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateY(-0.5px);
     }
     .ui-btn.active {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
+      border-color: rgba(125, 211, 252, 0.55);
+      background: rgba(56, 189, 248, 0.20);
+      color: #bae6fd;
     }
     .ui-select option {
-      background: #111827;
+      background: #101624;
       color: #f1f5f9;
     }
 
     .btn-compile {
-      border-color: rgba(56, 189, 248, 0.40);
-      background: rgba(56, 189, 248, 0.13);
-      color: #7dd3fc;
+      border-color: rgba(125, 211, 252, 0.45);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.26) 0%, rgba(14, 165, 233, 0.16) 100%);
+      color: #bae6fd;
       font-weight: 600;
     }
     body[data-theme="light"] .btn-compile { color: #0369a1; }
     .btn-compile:hover {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.36) 0%, rgba(14, 165, 233, 0.24) 100%);
+      border-color: rgba(125, 211, 252, 0.70);
     }
 
     .btn-run {
-      background: #10b981;
-      border-color: #34d399;
-      color: #022c22;
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.94) 0%, rgba(16, 185, 129, 0.86) 100%);
+      border: 1px solid rgba(167, 243, 208, 0.60);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 24px rgba(16, 185, 129, 0.35);
+      color: #03221a;
       font-weight: 700;
-      padding: 0 13px;
+      padding: 0 15px;
     }
     .btn-run:hover {
-      background: #34d399;
-      border-color: #6ee7b7;
+      background: linear-gradient(180deg, rgba(74, 222, 168, 0.98) 0%, rgba(16, 185, 129, 0.94) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 10px 28px rgba(16, 185, 129, 0.48);
     }
 
     .btn-stop {
-      background: #e11d48;
-      border-color: #fb7185;
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.92) 0%, rgba(225, 29, 72, 0.88) 100%);
+      border: 1px solid rgba(254, 205, 211, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 24px rgba(244, 63, 94, 0.38);
       color: #fff;
       font-weight: 600;
     }
-    .btn-stop:hover { background: #f43f5e; }
+    .btn-stop:hover { filter: brightness(1.06); }
 
-    /* ===== Compiler Settings Drawer ===== */
+    /* ===== Floating Liquid Glass Compiler Settings Drawer ===== */
     .settings-bar {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px 14px;
       padding: 8px 14px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%), var(--bg-panel);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--border-strong);
       font-size: 12px;
       flex-shrink: 0;
     }
@@ -327,85 +464,103 @@
     }
     .flag-chip {
       font-size: 11px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.06);
       cursor: pointer;
       user-select: none;
+      transition: all 0.14s ease;
     }
     .flag-chip.on {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
+      border-color: rgba(125, 211, 252, 0.55);
+      background: rgba(56, 189, 248, 0.22);
+      color: #e0f2fe;
       font-weight: 600;
     }
 
-    /* ===== Workspace Split Container ===== */
+    /* ===== Floating Liquid Glass Split Workspace ===== */
     .ide-workspace {
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: row;
+      gap: 4px;
       overflow: hidden;
       position: relative;
+    }
+
+    .editor-pane, .right-pane {
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(255, 255, 255, 0.015) 100%), var(--bg-panel);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 var(--border-strong), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
 
     .editor-pane {
       width: var(--split-left, 58%);
       min-width: 280px;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      background: var(--bg-editor);
     }
 
     .split-resizer {
-      width: 6px;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
+      width: 8px;
+      border-radius: 999px;
+      background: transparent;
       cursor: col-resize;
       flex-shrink: 0;
       position: relative;
-      transition: background 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
     }
-    .split-resizer:hover, .split-resizer.dragging {
+    .split-resizer::after {
+      content: "";
+      width: 3px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      transition: background 0.15s ease, height 0.15s ease;
+    }
+    .split-resizer:hover::after, .split-resizer.dragging::after {
       background: var(--accent);
+      height: 72px;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
     }
 
     .right-pane {
       flex: 1;
       min-width: 260px;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      background: var(--bg-terminal);
-      color: #e5ecf6;
+      color: #e6edf7;
     }
 
-    /* ===== Multi-File Tabs & Editor Toolbar ===== */
+    /* ===== Liquid Glass Subbar: Pill Tabs & Editor Toolbar ===== */
     .tabs-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 6px;
-      min-height: 36px;
-      gap: 6px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 6px 10px;
+      min-height: 42px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
     .file-tabs-list {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 5px;
       overflow-x: auto;
       scrollbar-width: none;
       flex: 1;
       min-width: 0;
-      padding: 4px 0;
     }
     .file-tabs-list::-webkit-scrollbar { display: none; }
 
@@ -414,80 +569,101 @@
       align-items: center;
       gap: 6px;
       height: 28px;
-      padding: 0 9px;
-      border-radius: 6px;
+      padding: 0 11px;
+      border-radius: 9999px;
       border: 1px solid transparent;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-muted);
       font-size: 12px;
       cursor: pointer;
       white-space: nowrap;
       user-select: none;
+      transition: all 0.15s ease;
     }
     .file-tab:hover {
-      background: var(--bg-hover);
+      background: rgba(255, 255, 255, 0.10);
       color: var(--text-main);
     }
     .file-tab.active {
-      background: var(--bg-editor);
-      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 2px 4px rgba(0, 0, 0, 0.18);
       color: var(--text-main);
       font-weight: 600;
     }
     .file-ext-badge {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
     }
-    .file-ext-cpp { color: #38bdf8; }
-    .file-ext-h { color: #c084fc; }
+    .file-ext-cpp { color: #7dd3fc; }
+    .file-ext-h { color: #d8b4fe; }
 
     .tab-err-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
-      background: var(--danger);
+      background: #fb7185;
+      box-shadow: 0 0 8px rgba(251, 113, 133, 0.9);
     }
     .tab-warn-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
-      background: var(--warning);
+      background: #fbbf24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
     }
     .tab-action-icon {
       opacity: 0.55;
       font-size: 11px;
-      padding: 1px 3px;
-      border-radius: 4px;
+      padding: 1px 4px;
+      border-radius: 999px;
     }
     .tab-action-icon:hover {
       opacity: 1;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .editor-tools-strip {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
     }
     .tool-icon-btn {
-      height: 26px;
-      padding: 0 7px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 10px rgba(0, 0, 0, 0.18);
       font-size: 11px;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       white-space: nowrap;
+      transition: all 0.14s ease;
     }
-    .tool-icon-btn:hover { border-color: var(--border-strong); }
+    .tool-icon-btn:hover {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.23) 0%, rgba(255, 255, 255, 0.10) 100%);
+      border-color: rgba(255, 255, 255, 0.30);
+    }
     .tool-icon-btn.active {
-      border-color: rgba(56, 189, 248, 0.55);
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(125, 211, 252, 0.45);
+      color: #bae6fd;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.08) 100%);
+    }
+    .guide-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #64748b;
+      transition: all 0.15s ease;
+    }
+    .tool-icon-btn.active .guide-status-dot {
+      background: #34d399;
+      box-shadow: 0 0 6px rgba(52, 211, 153, 0.95);
     }
 
     /* ===== Find & Replace Bar ===== */
@@ -496,24 +672,24 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      background: rgba(9, 14, 26, 0.45);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
       font-size: 12px;
       flex-shrink: 0;
     }
     .find-input {
-      height: 26px;
-      padding: 0 8px;
-      border-radius: 5px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-editor);
+      height: 27px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(0, 0, 0, 0.28);
       color: var(--text-main);
       font-size: 12px;
       width: 155px;
       outline: none;
     }
-    .find-input:focus { border-color: var(--accent); }
+    .find-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25); }
 
     /* ===== Code Editor Stage ===== */
     .editor-container {
@@ -529,7 +705,7 @@
       width: 50px;
       flex-shrink: 0;
       background: var(--bg-gutter);
-      border-right: 1px solid var(--border);
+      border-right: 1px solid rgba(255, 255, 255, 0.09);
       color: var(--text-dim);
       padding-top: 12px;
       padding-bottom: 40px;
@@ -540,17 +716,18 @@
     .gutter-line {
       height: var(--editor-line-height);
       line-height: var(--editor-line-height);
-      padding: 0 8px 0 4px;
+      padding: 0 10px 0 6px;
       text-align: right;
-      font-size: 12px;
+      font-size: 12.5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
     .gutter-line.active {
-      color: var(--text-main);
+      color: #f8fafc;
       font-weight: 600;
     }
+    body[data-theme="light"] .gutter-line.active { color: #0f172a; }
     .gutter-line.err {
       background: var(--bg-error-line);
       color: #fda4af;
@@ -590,7 +767,7 @@
       position: absolute;
       inset: 0;
       margin: 0;
-      padding: 12px 32px 40px 14px;
+      padding: 12px 32px 40px 16px;
       pointer-events: none;
       overflow: hidden;
       color: var(--text-main);
@@ -603,7 +780,7 @@
       width: 100%;
       height: 100%;
       margin: 0;
-      padding: 12px 32px 40px 14px;
+      padding: 12px 32px 40px 16px;
       border: 0;
       background: transparent;
       color: transparent;
@@ -616,7 +793,7 @@
     }
 
     #codeEditor::selection {
-      background: rgba(56, 189, 248, 0.32);
+      background: rgba(56, 189, 248, 0.35);
       color: transparent;
     }
 
@@ -626,8 +803,11 @@
       right: 0;
       height: var(--editor-line-height);
       background: var(--bg-active-line);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       pointer-events: none;
       z-index: 1;
+      transition: top 0.04s ease-out;
     }
 
     .diag-line-bg {
@@ -640,11 +820,11 @@
     }
     .diag-line-bg.err {
       background: var(--bg-error-line);
-      border-left: 3px solid var(--danger);
+      border-left: 3px solid #fb7185;
     }
     .diag-line-bg.warn {
       background: var(--bg-warn-line);
-      border-left: 3px solid var(--warning);
+      border-left: 3px solid #fbbf24;
     }
 
     /* Syntax Tokens & Squiggles & Bracket Match */
@@ -662,8 +842,8 @@
 
     .tok-bracket-match {
       background: rgba(56, 189, 248, 0.25);
-      outline: 1px solid rgba(56, 189, 248, 0.8);
-      border-radius: 2px;
+      outline: 1px solid rgba(125, 211, 252, 0.85);
+      border-radius: 3px;
     }
     .tok-err-squiggle {
       text-decoration: wavy underline #fb7185;
@@ -675,122 +855,137 @@
       text-underline-offset: 3px;
     }
     .tok-find-hit {
-      background: rgba(250, 204, 21, 0.30);
+      background: rgba(250, 204, 21, 0.32);
       border-radius: 2px;
     }
 
-    /* ===== Autocomplete Menu ===== */
+    /* ===== Liquid Glass Autocomplete Menu ===== */
     #autocompletePopup {
       position: absolute;
       z-index: 35;
-      width: 270px;
-      max-height: 210px;
+      width: 280px;
+      max-height: 215px;
       overflow-y: auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      padding: 4px;
+      background: linear-gradient(160deg, rgba(24, 34, 58, 0.94) 0%, rgba(12, 18, 34, 0.96) 100%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 14px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      padding: 5px;
+      color: #e6edf7;
     }
     .ac-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 4px 8px;
-      border-radius: 5px;
+      padding: 5px 9px;
+      border-radius: 8px;
       font-size: 12px;
       cursor: pointer;
     }
     .ac-item.selected, .ac-item:hover {
-      background: rgba(56, 189, 248, 0.20);
-      color: var(--text-main);
+      background: rgba(56, 189, 248, 0.24);
+      color: #fff;
     }
     .ac-kind {
       font-size: 10px;
-      color: var(--text-muted);
+      color: rgba(186, 204, 232, 0.65);
       text-transform: uppercase;
     }
 
-    /* ===== Live Syntax Guide ("Pop-it") ===== */
+    /* ===== Liquid Glass Live Syntax Guide ("Pop-it") ===== */
     #syntaxGuidePopup {
       position: absolute;
       z-index: 30;
-      width: min(410px, calc(100% - 20px));
-      background: #131c2e;
-      color: #e5ecf6;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      border-radius: 10px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-      padding: 9px 11px;
+      width: min(430px, calc(100% - 20px));
+      background: linear-gradient(160deg, rgba(30, 41, 68, 0.92) 0%, rgba(13, 20, 38, 0.95) 100%);
+      backdrop-filter: blur(26px) saturate(195%);
+      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      color: #e6edf7;
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      border-radius: 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      padding: 10px 12px;
     }
     .guide-code-box {
-      background: #0a0f1a;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 6px;
-      padding: 6px 9px;
-      font-size: 11.5px;
-      line-height: 1.5;
+      background: rgba(5, 9, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.55;
       overflow-x: auto;
       white-space: pre;
-      margin: 6px 0;
+      margin: 7px 0;
     }
 
-    /* ===== Right Pane: Terminal & Diagnostics ===== */
+    /* ===== Right Pane: Segmented Liquid Glass Tabs & Terminal ===== */
     .right-tabs-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 10px;
-      min-height: 36px;
-      background: #111827;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 6px 10px;
+      min-height: 42px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
       gap: 8px;
       flex-shrink: 0;
     }
     .rtab-group {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 9999px;
+      padding: 3px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
     }
     .rtab-btn {
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid transparent;
+      height: 27px;
+      padding: 0 13px;
+      border-radius: 9999px;
+      border: 0;
       background: transparent;
-      color: #94a3b8;
+      color: rgba(203, 213, 225, 0.74);
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .rtab-btn:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.06);
     }
     .rtab-btn.active {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.40);
-      color: #e0f2fe;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 100%);
+      color: #f8fafc;
       font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 3px 10px rgba(0, 0, 0, 0.26);
     }
     .badge-count {
       font-size: 10.5px;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
     }
-    .badge-count.err { background: rgba(244, 63, 94, 0.28); color: #fecdd3; }
-    .badge-count.warn { background: rgba(245, 158, 11, 0.28); color: #fde68a; }
+    .badge-count.err { background: rgba(244, 63, 94, 0.32); color: #fecdd3; }
+    .badge-count.warn { background: rgba(245, 158, 11, 0.32); color: #fde68a; }
 
     .terminal-body {
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      padding: 12px;
+      padding: 14px;
       overflow-y: auto;
-      background: #090d16;
-      color: #e2e8f0;
+      background: var(--bg-terminal);
+      color: #e6edf7;
     }
 
     .exec-banner {
@@ -798,23 +993,26 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 7px;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 9999px;
       font-size: 11.5px;
       margin-bottom: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
     }
-    .exec-banner.running { border-color: rgba(56, 189, 248, 0.40); background: rgba(56, 189, 248, 0.10); color: #bae6fd; }
-    .exec-banner.ok { border-color: rgba(16, 185, 129, 0.40); background: rgba(16, 185, 129, 0.10); color: #a7f3d0; }
-    .exec-banner.err { border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.12); color: #fecdd3; }
-    .exec-banner.warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); color: #fde68a; }
+    .exec-banner.running { border-color: rgba(125, 211, 252, 0.45); background: rgba(14, 165, 233, 0.16); color: #bae6fd; }
+    .exec-banner.ok { border-color: rgba(110, 231, 183, 0.45); background: rgba(16, 185, 129, 0.16); color: #a7f3d0; }
+    .exec-banner.err { border-color: rgba(251, 113, 133, 0.50); background: rgba(244, 63, 94, 0.18); color: #fecdd3; }
+    .exec-banner.warn { border-color: rgba(252, 211, 77, 0.48); background: rgba(245, 158, 11, 0.16); color: #fde68a; }
 
     .cmd-log-line {
       font-size: 11px;
-      color: #64748b;
-      margin-bottom: 8px;
+      color: rgba(186, 204, 232, 0.52);
+      margin-bottom: 9px;
       word-break: break-all;
     }
 
@@ -822,22 +1020,28 @@
       white-space: pre-wrap;
       word-break: break-word;
       font-size: 13px;
-      line-height: 1.55;
-      color: #e2e8f0;
+      line-height: 1.6;
+      color: #6ee7b7;
     }
-    .term-stdin-echo { color: #38bdf8; font-weight: 600; }
+    .term-stdin-echo { color: #7dd3fc; font-weight: 600; }
     .term-stderr-text { color: #fda4af; }
-    .term-sys-note { color: #94a3b8; font-style: italic; }
+    .term-sys-note { color: rgba(203, 213, 225, 0.72); font-style: italic; }
 
     .live-stdin-bar {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 10px;
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.10);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.12) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 24px rgba(14, 165, 233, 0.16);
+    }
+    .live-stdin-bar:focus-within {
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 24px rgba(14, 165, 233, 0.16);
     }
     .live-stdin-bar input {
       flex: 1;
@@ -847,21 +1051,24 @@
       color: #fff;
       font-size: 13px;
     }
+    .live-stdin-bar input::placeholder {
+      color: rgba(186, 230, 253, 0.58);
+    }
 
     .pre-stdin-box {
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
-      background: #0d1320;
-      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(5, 9, 18, 0.48);
+      padding: 9px 12px;
       flex-shrink: 0;
     }
     .pre-stdin-box textarea {
       width: 100%;
       height: 58px;
-      margin-top: 5px;
-      padding: 6px 8px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #070a12;
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.35);
       color: #e2e8f0;
       font-size: 12px;
       resize: vertical;
@@ -873,48 +1080,60 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 10px;
-      background: #090d16;
+      padding: 12px;
+      background: var(--bg-terminal);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
     .diag-card {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 9px 11px;
-      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
       cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
     }
-    .diag-card:hover { background: rgba(255, 255, 255, 0.07); }
-    .diag-card.error { border-left: 3px solid var(--danger); }
-    .diag-card.warning { border-left: 3px solid var(--warning); }
-    .diag-card.note { border-left: 3px solid var(--accent); }
+    .diag-card:hover { background: rgba(255, 255, 255, 0.09); transform: translateY(-0.5px); }
+    .diag-card.error { border-left: 3px solid #fb7185; background: rgba(76, 5, 25, 0.35); }
+    .diag-card.warning { border-left: 3px solid #fbbf24; }
+    .diag-card.note { border-left: 3px solid #38bdf8; }
     .diag-snippet {
-      margin-top: 6px;
-      padding: 6px 8px;
-      background: #050811;
-      border-radius: 5px;
+      margin-top: 7px;
+      padding: 7px 9px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 8px;
       font-size: 11.5px;
-      color: #cbd5e1;
+      color: #e2e8f0;
       overflow-x: auto;
       white-space: pre;
     }
 
-    /* ===== Footer Status Bar ===== */
+    /* ===== Floating Liquid Glass Pill Status Bar ===== */
     .ide-statusbar {
-      height: 26px;
-      padding: 0 12px;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
+      min-height: 31px;
+      padding: 5px 16px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%), var(--status-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 8px 24px rgba(0, 0, 0, 0.30);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       font-size: 11px;
-      color: var(--text-muted);
+      color: #ffffff;
       flex-shrink: 0;
       user-select: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ide-statusbar.has-error {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%), var(--status-err-bg);
+      border-color: rgba(253, 164, 175, 0.48);
     }
 
     /* ===== Modal Dialog ===== */
@@ -922,7 +1141,8 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.62);
+      background: rgba(3, 6, 14, 0.65);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -930,88 +1150,122 @@
     }
     .modal-card {
       width: 100%;
-      max-width: 380px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      max-width: 390px;
+      background: linear-gradient(160deg, rgba(30, 41, 68, 0.94) 0%, rgba(13, 20, 38, 0.96) 100%);
+      backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      color: #f8fafc;
     }
 
     #toast {
       position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 48px;
+      right: 20px;
       z-index: 70;
-      background: #1e293b;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%), rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(24px) saturate(190%);
       color: #f8fafc;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      padding: 6px 14px;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.30);
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.16s ease;
+      transition: opacity 0.18s ease;
     }
     #toast.show { opacity: 1; }
 
     /* Mobile Quick Keys & Responsive Layout */
     #quickKeys { display: none; }
     @media (max-width: 960px) {
-      .ide-shell { height: auto; min-height: 100dvh; overflow-y: auto; }
-      .ide-topbar { flex-direction: column; align-items: stretch; gap: 6px; }
-      .ide-workspace { flex-direction: column; overflow: visible; }
-      .editor-pane { width: 100% !important; height: 56dvh; min-height: 340px; border-bottom: 1px solid var(--border); }
+      .ide-shell { height: auto; min-height: 100dvh; overflow-y: auto; padding: 8px; gap: 8px; }
+      .ide-topbar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
+      .ide-workspace { flex-direction: column; overflow: visible; gap: 9px; }
+      .editor-pane { width: 100% !important; height: 58dvh; min-height: 350px; }
       .split-resizer { display: none; }
       .right-pane { width: 100%; min-height: 360px; }
       .ui-select, #terminalInput, .find-input { font-size: 16px; }
       #quickKeys {
         position: fixed; left: 0; right: 0; bottom: var(--kb-inset, 0px); z-index: 50;
-        gap: 5px; padding: 6px 8px; overflow-x: auto; background: #0b101d;
-        border-top: 1px solid rgba(255, 255, 255, 0.16); scrollbar-width: none;
+        gap: 5px; padding: 6px 8px; overflow-x: auto;
+        background: rgba(11, 16, 29, 0.94); backdrop-filter: blur(18px);
+        border-top: 1px solid rgba(255, 255, 255, 0.18); scrollbar-width: none;
       }
       #quickKeys::-webkit-scrollbar { display: none; }
       #quickKeys button {
-        flex: 0 0 auto; min-width: 40px; height: 38px; padding: 0 10px;
-        border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16);
-        background: rgba(255, 255, 255, 0.09); color: #f1f5f9; font-size: 14px;
+        flex: 0 0 auto; min-width: 40px; height: 38px; padding: 0 11px;
+        border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.10); color: #f1f5f9; font-size: 14px;
       }
       body.editor-focused #quickKeys { display: flex; }
+      #toast { left: 12px; right: 12px; bottom: 14px; text-align: center; }
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.42); }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.20);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.36);
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
   </style>
 </head>
 <body data-theme="vscode">
+  <!-- Apple Liquid Glass Flowing Ambient Wallpaper -->
+  <div class="liquid-wallpaper" aria-hidden="true">
+    <div class="liquid-orb liquid-orb-1"></div>
+    <div class="liquid-orb liquid-orb-2"></div>
+    <div class="liquid-orb liquid-orb-3"></div>
+    <div class="liquid-orb liquid-orb-4"></div>
+  </div>
+
   <div class="ide-shell">
-    <!-- Top IDE Header -->
+    <!-- Top Floating Liquid Glass Header -->
     <header class="ide-topbar">
       <div class="brand-group">
-        <div class="brand-badge mono">C++</div>
-        <div>
+        <div class="brand-badge mono">KRM</div>
+        <div style="min-width:0">
           <div class="brand-title">
-            <span>KRM C++ IDE</span>
-            <span id="compilerStatusPill" class="compiler-pill mono">GCC 13.3 · İzole Sandbox</span>
+            <span>KRM C++</span>
+            <span class="liquid-tag-pill">Liquid Glass IDE</span>
+            <span id="compilerStatusPill" class="compiler-pill mono">GCC 13.3 · Aktif</span>
           </div>
+          <div class="brand-subtitle">Gerçek C++17/20/23 derleyici · Canlı terminal · Çok dosyalı editör</div>
         </div>
       </div>
 
       <div class="topbar-controls">
-        <button id="stopBtn" type="button" class="ui-btn btn-stop hidden" title="Çalışan Programı Durdur (Shift+F5)">
-          ■ Durdur
-        </button>
-        <button id="compileOnlyBtn" type="button" class="ui-btn btn-compile" title="Yalnızca Derle (F7 / Ctrl+B)">
-          ⚙ Derle
-        </button>
-        <button id="runBtn" type="button" class="ui-btn btn-run" title="Derle ve Çalıştır (Ctrl+Enter / F9)">
-          ▶ Derle &amp; Çalıştır
-        </button>
+        <select id="themeSelect" class="ui-select" title="Renk Teması">
+          <option value="vscode">VS Code Dark+</option>
+          <option value="dracula">Dracula</option>
+          <option value="monokai">Monokai</option>
+          <option value="light">Açık Cam</option>
+        </select>
+
+        <select id="presetSelect" class="ui-select" title="Hazır Örnek Projeler">
+          <option value="">Hazır Örnekler...</option>
+          <option value="gotoDemo">Örnek: Hesap Makinesi (goto + cin)</option>
+          <option value="swap">Örnek: Pointer ile Swap</option>
+          <option value="hello">1. Merhaba Dünya (C++20)</option>
+          <option value="interactive">2. İnteraktif Giriş (cin &amp; getline)</option>
+          <option value="multiFileOop">3. Çok Dosyalı OOP (.h + .cpp)</option>
+          <option value="stlRanges">4. STL, Vector, Map &amp; Ranges</option>
+          <option value="pointersSmart">5. Pointer, Referans &amp; unique_ptr</option>
+          <option value="recursionDp">6. Özyineleme &amp; Memoization</option>
+          <option value="templatesConcepts">7. Templates &amp; C++20 Concepts</option>
+          <option value="blank">Boş Şablon</option>
+        </select>
 
         <select id="stdSelect" class="ui-select mono" title="C++ Dil Standardı">
           <option value="c++17">C++17</option>
@@ -1020,31 +1274,22 @@
         </select>
 
         <button id="settingsToggleBtn" type="button" class="ui-btn" title="Derleyici Ayarları &amp; Bayraklar">
-          Derleme Ayarları ▾
+          Ayarlar ▾
         </button>
 
-        <select id="presetSelect" class="ui-select" title="Örnek C++ Projeleri">
-          <option value="">Örnek Projeler...</option>
-          <option value="hello">1. Merhaba Dünya (C++20)</option>
-          <option value="interactive">2. İnteraktif Giriş (cin &amp; getline)</option>
-          <option value="multiFileOop">3. Çok Dosyalı OOP (.h + .cpp)</option>
-          <option value="stlRanges">4. STL, Vector, Map &amp; Ranges</option>
-          <option value="pointersSmart">5. Pointer, Referans &amp; unique_ptr</option>
-          <option value="recursionDp">6. Özyineleme &amp; Memoization</option>
-          <option value="templatesConcepts">7. Templates &amp; C++20 Concepts</option>
-          <option value="blank">8. Boş Şablon</option>
-        </select>
-
-        <select id="themeSelect" class="ui-select" title="Editör Teması">
-          <option value="vscode">Dark+ (Varsayılan)</option>
-          <option value="dracula">Dracula</option>
-          <option value="monokai">Monokai</option>
-          <option value="light">Açık Tema</option>
-        </select>
-
         <input id="fileImportInput" type="file" accept=".cpp,.cc,.cxx,.h,.hpp,.json,.txt" multiple class="hidden" />
-        <button id="importBtn" type="button" class="ui-btn" title="Dosya veya Proje İçe Aktar">İçe Aktar</button>
-        <button id="exportBtn" type="button" class="ui-btn" title="Aktif Dosyayı veya Tüm Projeyi Dışa Aktar">Dışa Aktar</button>
+        <button id="importBtn" type="button" class="ui-btn" title="Dosya veya Proje Aç">Aç</button>
+        <button id="exportBtn" type="button" class="ui-btn" title="Dosyayı veya Projeyi İndir">İndir</button>
+
+        <button id="stopBtn" type="button" class="ui-btn btn-stop hidden" title="Çalışan Programı Durdur (Shift+F5)">
+          ■ Durdur
+        </button>
+        <button id="compileOnlyBtn" type="button" class="ui-btn btn-compile" title="Yalnızca Derle (F7 / Ctrl+B)">
+          ⚙ Derle
+        </button>
+        <button id="runBtn" type="button" class="ui-btn btn-run" title="Derle ve Çalıştır (Ctrl+Enter / F9)">
+          ▶ Çalıştır
+        </button>
       </div>
     </header>
 
@@ -1104,9 +1349,12 @@
           <div id="fileTabsList" class="file-tabs-list" role="tablist" aria-label="Proje Dosyaları"></div>
           <div class="editor-tools-strip">
             <button id="newFileBtn" type="button" class="tool-icon-btn" title="Yeni .cpp veya .h Dosyası Oluştur">+ Dosya</button>
+            <button id="guideToggleBtn" type="button" class="tool-icon-btn active" title="Kod yazarken doğru yazım şablonunu pop-up olarak göster/gizle">
+              <span class="guide-status-dot"></span>
+              <span>Yazım Rehberi</span>
+            </button>
             <button id="formatBtn" type="button" class="tool-icon-btn" title="Kodu Biçimlendir (Shift+Alt+F)">Biçimlendir</button>
             <button id="findToggleBtn" type="button" class="tool-icon-btn" title="Bul ve Değiştir (Ctrl+F)">Bul</button>
-            <button id="guideToggleBtn" type="button" class="tool-icon-btn active" title="Canlı Yazım Rehberi Pop-up Aç/Kapat">Rehber</button>
             <button id="copyBtn" type="button" class="tool-icon-btn" title="Aktif Dosyayı Kopyala">Kopyala</button>
             <button id="fontDecBtn" type="button" class="tool-icon-btn mono" title="Yazıyı Küçült">A-</button>
             <button id="fontIncBtn" type="button" class="tool-icon-btn mono" title="Yazıyı Büyüt">A+</button>
@@ -1147,20 +1395,20 @@
             <!-- Autocomplete Popup (Ctrl+Space) -->
             <div id="autocompletePopup" class="hidden mono" role="listbox" aria-label="Kod Tamamlama"></div>
 
-            <!-- Toggleable Syntax Guide ("Pop-it") -->
+            <!-- Toggleable Liquid Glass Syntax Guide ("Pop-it") -->
             <div id="syntaxGuidePopup" class="hidden" role="region" aria-label="Kod Yazım Rehberi">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                 <div style="display:flex;align-items:center;gap:6px;min-width:0">
-                  <span style="font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(56,189,248,0.18);color:#7dd3fc;font-weight:600">Yazım Rehberi</span>
+                  <span style="font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.20);border:1px solid rgba(125,211,252,0.35);color:#bae6fd;font-weight:600">Doğru Yazılışı</span>
                   <strong id="guideTitle" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></strong>
                 </div>
-                <div style="display:flex;align-items:center;gap:4px">
-                  <button id="guideInsertBtn" type="button" class="tool-icon-btn" style="height:22px;font-size:10.5px;color:#6ee7b7;border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.15)">+ Ekle</button>
-                  <button id="guideCloseBtn" type="button" class="tool-icon-btn" style="height:22px;padding:0 5px">✕</button>
+                <div style="display:flex;align-items:center;gap:5px">
+                  <button id="guideInsertBtn" type="button" class="tool-icon-btn" style="height:23px;font-size:10.5px;color:#a7f3d0;border-color:rgba(110,231,183,0.40);background:rgba(52,211,153,0.20)">+ Şablonu Ekle</button>
+                  <button id="guideCloseBtn" type="button" class="tool-icon-btn" style="height:23px;padding:0 7px">✕</button>
                 </div>
               </div>
               <pre id="guideCodeSample" class="guide-code-box mono"></pre>
-              <div id="guideTip" style="font-size:11px;color:#94a3b8;line-height:1.4"></div>
+              <div id="guideTip" style="font-size:11px;color:rgba(203,213,225,0.9);line-height:1.4"></div>
             </div>
           </div>
         </div>
@@ -1174,7 +1422,7 @@
         <div class="right-tabs-bar">
           <div class="rtab-group" role="tablist">
             <button id="tabTerminalBtn" type="button" class="rtab-btn active" role="tab" aria-selected="true">
-              Terminal
+              Terminal (Çıktı &amp; Girdi)
             </button>
             <button id="tabDiagBtn" type="button" class="rtab-btn" role="tab" aria-selected="false">
               Hata &amp; Uyarılar
@@ -1182,13 +1430,13 @@
             </button>
           </div>
           <div style="display:flex;align-items:center;gap:5px">
-            <button id="stdinBoxToggleBtn" type="button" class="tool-icon-btn" style="background:#182235;color:#cbd5e1;border-color:rgba(255,255,255,0.14)" title="Program başlamadan önce toplu girdi (stdin) hazırla">
-              Ön Girdi (stdin)
+            <button id="stdinBoxToggleBtn" type="button" class="tool-icon-btn" style="color:#e2e8f0" title="Program başlamadan önce toplu girdi (stdin) hazırla">
+              Ön Girdi
             </button>
-            <button id="rerunBtn" type="button" class="tool-icon-btn hidden" style="background:#182235;color:#6ee7b7;border-color:rgba(16,185,129,0.35)" title="Son derlenen ikili dosyayı tekrar çalıştır">
-              ↻ Yeniden Çalıştır
+            <button id="rerunBtn" type="button" class="tool-icon-btn hidden" style="color:#a7f3d0;border-color:rgba(110,231,183,0.40)" title="Son derlenen ikili dosyayı tekrar çalıştır">
+              ↻ Tekrar
             </button>
-            <button id="clearTermBtn" type="button" class="tool-icon-btn" style="background:#182235;color:#cbd5e1;border-color:rgba(255,255,255,0.14)">
+            <button id="clearTermBtn" type="button" class="tool-icon-btn" style="color:#e2e8f0">
               Temizle
             </button>
           </div>
@@ -1251,16 +1499,16 @@
       </section>
     </main>
 
-    <!-- Bottom Status Bar -->
-    <footer class="ide-statusbar">
+    <!-- Bottom Floating Liquid Glass Pill Status Bar -->
+    <footer id="statusBar" class="ide-statusbar">
       <div style="display:flex;align-items:center;gap:12px">
-        <span id="statusSummary" style="font-weight:600;color:var(--text-main)">Hazır</span>
-        <span id="saveStateLabel">Kaydedildi</span>
+        <span id="statusSummary" style="font-weight:600">✓ Hazır</span>
+        <span id="saveStateLabel" style="opacity:0.86">Kaydedildi</span>
       </div>
       <div class="mono" style="display:flex;align-items:center;gap:12px">
         <span id="cursorPos">Satır 1, Sütun 1</span>
         <span id="activeFileInfo">main.cpp</span>
-        <span id="stdFooterBadge">C++20</span>
+        <span id="stdFooterBadge" style="font-weight:700">KRM C++20</span>
       </div>
     </footer>
   </div>
@@ -1309,6 +1557,63 @@
     // 1. MULTI-FILE EXAMPLE C++ PROJECTS
     // =========================================================================
     const PROJECT_PRESETS = {
+      gotoDemo: {
+        files: [
+          {
+            name: 'main.cpp',
+            content: `#include <iostream>
+using namespace std;
+
+int main() {
+    double sayi1, sayi2;
+
+don:
+    cout << "Lutfen iki sayi giriniz (cikis icin ustten Durdur):" << endl;
+    if (!(cin >> sayi1 >> sayi2)) return 0;
+
+    if (sayi2 == 0) {
+        cout << "Hata: 0 girme! Tekrar iki sayi giriniz." << endl;
+        cout << "------------------------" << endl;
+        goto don;
+    }
+
+    cout << "Toplama: " << sayi1 + sayi2 << endl;
+    cout << "Cikarma: " << sayi1 - sayi2 << endl;
+    cout << "Carpma:  " << sayi1 * sayi2 << endl;
+    cout << "Bolme:   " << sayi1 / sayi2 << endl;
+    cout << "------------------------" << endl;
+    goto don;
+
+    return 0;
+}
+`
+          }
+        ]
+      },
+      swap: {
+        files: [
+          {
+            name: 'main.cpp',
+            content: `#include <iostream>
+using namespace std;
+
+void swap(int *x, int *y) {
+    int z = *x;
+    *x = *y;
+    *y = z;
+}
+
+int main() {
+    int a = 15, b = 42;
+    cout << "Once  -> a: " << a << ", b: " << b << endl;
+    swap(&a, &b);
+    cout << "Sonra -> a: " << a << ", b: " << b << endl;
+    return 0;
+}
+`
+          }
+        ]
+      },
       hello: {
         files: [
           {
@@ -2962,6 +3267,8 @@ int main() {
       dom.execBanner.classList.remove('hidden');
       dom.execStatusText.textContent = statusText;
       dom.execMetricsText.textContent = metricsText;
+      const sb = document.getElementById('statusBar');
+      if (sb) sb.classList.toggle('has-error', variant === 'err');
     }
 
     function appendTermText(text, cls = '') {

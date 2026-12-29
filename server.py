@@ -1019,13 +1019,17 @@ async def handle_client(reader: asyncio.StreamReader, writer: asyncio.StreamWrit
                 await send_http_response(writer, 200, data, "text/html; charset=utf-8", head_only=head_only)
                 return
 
-            if path in ("/download/index.html", "/download/krm_cpp.html"):
+            if path in ("/download/index.html", "/download/krm_cpp.html", "/download/krm_cpp_ide_final.zip"):
                 fname = os.path.basename(path)
-                html_path = os.path.join(ROOT_DIR, "index.html")
-                with open(html_path, "rb") as fp:
+                target_path = os.path.join(ROOT_DIR, "krm_cpp_ide_final.zip" if fname.endswith(".zip") else "index.html")
+                if not os.path.isfile(target_path):
+                    await send_http_response(writer, 404, json.dumps({"error": "Dosya bulunamadı."}).encode("utf-8"))
+                    return
+                with open(target_path, "rb") as fp:
                     data = fp.read()
+                ctype = "application/zip" if fname.endswith(".zip") else "text/html; charset=utf-8"
                 await send_http_response(
-                    writer, 200, data, "text/html; charset=utf-8",
+                    writer, 200, data, ctype,
                     extra_headers={"Content-Disposition": f'attachment; filename="{fname}"'},
                     head_only=head_only,
                 )
