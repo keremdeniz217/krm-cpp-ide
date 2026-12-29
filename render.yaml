@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: krm-cpp-ide
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /healthz
+    envVars:
+      - key: KRM_HOST
+        value: 0.0.0.0
